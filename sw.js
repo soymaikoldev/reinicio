@@ -1,5 +1,5 @@
 /* Reinicio — service worker: cascarón offline. Nunca cachea datos (GitHub API). */
-const C = "reinicio-v3";
+const C = "reinicio-v4";
 const SHELL = ["./", "./index.html", "./styles.css", "./merge.js", "./script.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

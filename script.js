@@ -7,7 +7,9 @@ const ITEMS=[
  ['Comí solo dentro de la ventana',''],
  ['Proteína en cada comida','Huevos, caraotas, sardina, atún o pollo'],
  ['Caminé 30 minutos','Seguidos o en tres de 10'],
- ['Cara mañana y noche','Lavar e hidratar; de día, protector solar']];
+ ['Cara mañana y noche','Lavar e hidratar; de día, protector solar'],
+ ['Noche limpia','Celular fuera del cuarto al dormir']];
+const META=6;
 const PEND=[
  ['derm','Dermatólogo','Revisión de la piel de la cara'],
  ['sangre','Examen de sangre','Glicemia en ayunas, HbA1c y perfil lipídico'],
@@ -32,13 +34,13 @@ const today=new Date();today.setHours(0,0,0,0);
 let idx=Math.round((today-startD)/864e5);
 let sel=Math.min(13,Math.max(0,idx));
 const dayKey=i=>key(addD(startD,i));
-const getDay=k=>S.dias[k]||{c:[false,false,false,false,false,false],peso:null,nota:''};
+const getDay=k=>{const d=S.dias[k]||{c:[],peso:null,nota:''};const c=ITEMS.map((_,i)=>!!d.c[i]);return Object.assign({},d,{c})};
 
 function save(){lsSave();if(!token){syncDot("","Guardado en este dispositivo");return}syncDot("busy","Guardando…");clearTimeout(saveTimer);saveTimer=setTimeout(push,800)}
 
 function renderDays(){
   $('days').innerHTML=Array.from({length:14},(_,i)=>{
-    const d=getDay(dayKey(i)),f=d.c.filter(Boolean).length/6;
+    const d=getDay(dayKey(i)),f=d.c.filter(Boolean).length/ITEMS.length;
     const dt=addD(startD,i);
     return `<button class="d${i===sel?' sel':''}${i>idx?' fut':''}" data-i="${i}" type="button" aria-label="Día ${i+1}, ${dt.getDate()} de ${MO[dt.getMonth()]}"><span class="ring" style="--f:${f}"><span>${i+1}</span></span><small>${WD[dt.getDay()]}</small></button>`}).join('');
 }
@@ -49,13 +51,13 @@ function renderDay(){
   $('chk').innerHTML=ITEMS.map((it,i)=>`<li><label><input type="checkbox" id="c${i}" data-c="${i}"${d.c[i]?' checked':''}><span><b>${it[0]}</b><span>${i===2?`De ${w}:00 a ${w+8}:00`:it[1]}</span></span></label></li>`).join('');
   $('peso').value=d.peso??'';$('nota').value=d.nota||'';
   const n=d.c.filter(Boolean).length;
-  $('score').textContent=n+' de 6';
-  $('scoret').textContent=n>=5?'Día cumplido':'Meta: 5 de 6 cada día';
+  $('score').textContent=n+' de '+ITEMS.length;
+  $('scoret').textContent=n>=META?'Día cumplido':'Meta: '+META+' de '+ITEMS.length+' cada día';
   const ws=Object.keys(S.dias).sort().map(x=>S.dias[x].peso).filter(v=>v>0);
   $('pdelta').textContent=ws.length>1?((ws[ws.length-1]-ws[0])<=0?'Llevas ':'Subiste ')+Math.abs(ws[ws.length-1]-ws[0]).toFixed(1)+' kg desde el primer registro':'Pésate una vez por semana, mismo día';
   $('pend').innerHTML=PEND.map(p=>`<li><label><input type="checkbox" data-p="${p[0]}" id="p-${p[0]}"${S.cfg.p&&S.cfg.p[p[0]]?' checked':''}><span><b>${p[1]}</b><span>${p[2]}</span></span></label></li>`).join('');
   $('win').value=String(w);
-  const done=Array.from({length:Math.min(idx+1,14)},(_,i)=>getDay(dayKey(i)).c.filter(Boolean).length>=5).filter(Boolean).length;
+  const done=Array.from({length:Math.min(idx+1,14)},(_,i)=>getDay(dayKey(i)).c.filter(Boolean).length>=META).filter(Boolean).length;
   $('sub').textContent=idx<0?'Empieza mañana, domingo 6. Esta noche no compres nada en la bodega.':idx>13?'Terminaste los 14 días: '+done+' cumplidos. Toca subir de nivel.':'Día '+(idx+1)+' de 14 · '+done+' días cumplidos. Marca cada noche antes de dormir.';
 }
 function setDay(fn){const k=dayKey(sel),d=JSON.parse(JSON.stringify(getDay(k)));fn(d);d.u=Date.now();S.dias[k]=d;save('dias/'+k,d);renderDays();renderDay()}

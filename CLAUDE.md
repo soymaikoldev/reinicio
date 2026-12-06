@@ -42,7 +42,7 @@ Tamaño L: todos los documentos completos, con riesgos y respaldo.
 - Es el cascarón de https://soymaikoldev.github.io/reinicio/ (repo **PÚBLICO**: nada personal aquí; peso, fotos, salud y documentos van en `privado/`).
 - `privado/` es otro repo git, **privado**: `soymaikoldev/reinicio-privado`. Cuando cambies algo ahí, haz commit y push dentro de `privado/`.
 - Los datos viven en `reinicio.json` del repo privado `soymaikoldev/content-hub-data`; el token es el mismo de Gastos (`localStorage` `hub.token`, mismo origen). Sin token la app funciona igual, solo en ese dispositivo (`reinicio.cache`).
-- Forma de los datos: `{v:1, cfg:{win,p,u}, dias:{"AAAA-MM-DD":{c:[6 bool],peso,nota,u}}, shop:{p,d,u}}`. `u` = última edición en ms; `merge.js` junta por día y gana la más reciente.
+- Forma de los datos: `{v:1, cfg:{win,p,u}, dias:{"AAAA-MM-DD":{c:[7 bool],peso,nota,u}}, shop:{p,d,u}}`. `u` = última edición en ms; `merge.js` junta por día y gana la más reciente.
 - **Cada cambio publicado exige subir la versión de caché en `sw.js` (`const C`)**.
 - La regla de la app: pocas reglas, marcar el día en menos de un minuto. No agregar fricción.
 - Pruebas: `node --test`. Capturas: Edge sin ventana (`msedge --headless=new --screenshot`) con `python -m http.server`.
