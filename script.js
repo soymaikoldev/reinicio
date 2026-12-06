@@ -15,25 +15,25 @@ const PEND=[
  ['kit','Kit de cara','Limpiador suave, hidratante y protector FPS 50']];
 const SHOP=[
  ['Base de la semana'],
- ['huevos','Huevos','1 cartón de 30',6,8],
- ['harina','Harina de maíz','1 kg',1.4,1.9],
- ['caraotas','Caraotas negras*','1 kg',2.5,3.5],
- ['sardina','Sardinas en lata*','3 latas',3,4.5],
- ['arroz','Arroz','1 kg',1.5,1.7],
- ['repollo','Repollo y zanahoria*','1 de cada',2,3],
- ['tomate','Tomate, cebolla y ají*','1 kg en total',2.5,3.5],
- ['cambur','Cambur o mandarina*','7 unidades',1.5,2.5],
- ['mani','Maní tostado sin sal*','200 g',2,3],
- ['condim','Limón, ajo, onoto, comino*','lo que falte',1,2],
+ ['huevos','Huevos','1 cartón de 30',5.2,6],
+ ['harina','Harina de maíz','1 kg',0.9,1.1],
+ ['caraotas','Caraotas negras','1 kg',3.1,3.1],
+ ['sardina','Sardinas en lata','3 latas',2.5,2.5],
+ ['arroz','Arroz','1 kg',0.9,1],
+ ['repollo','Repollo y zanahoria','1 de cada',0.7,0.7],
+ ['tomate','Tomate, cebolla y ají','1 kg en total',3.6,3.6],
+ ['cambur','Cambur o mandarina','7 unidades',1.6,1.6],
+ ['mani','Maní tostado sin sal','200 g',1.5,2.3],
+ ['condim','Limón, ajo, onoto, comino','lo que falte',1.2,1.2],
  ['Si alcanza'],
- ['pollo','Muslo de pollo','2 kg',9,15],
- ['atun','Atún en lata*','2 latas',3,5],
- ['pasta','Pasta*','500 g',1,1.5],
- ['zero','Refresco sin azúcar*','1 botella 2 L',1.5,2.5],
+ ['pollo','Muslo de pollo','2 kg',9.3,9.3],
+ ['atun','Atún en lata','2 latas',3.5,4.1],
+ ['pasta','Pasta','500 g',0.8,0.8],
+ ['zero','Refresco sin azúcar','1 botella 2 L',1.5,1.5],
  ['Una sola vez'],
- ['solar','Protector solar FPS 50*','1 frasco',8,15],
- ['limp','Limpiador facial suave*','1',4,8],
- ['hidr','Crema hidratante ligera*','1',5,10]];
+ ['solar','Protector solar FPS 50','1 frasco',6.3,9.5],
+ ['limp','Limpiador facial suave','1',3.2,5.6],
+ ['hidr','Crema hidratante ligera','1',6.9,7.7]];
 const BASE=new Set(['huevos','harina','caraotas','sardina','arroz','repollo','tomate','cambur','mani','condim']);
 const ONCE=new Set(['solar','limp','hidr']);
 
