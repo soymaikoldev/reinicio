@@ -13,29 +13,6 @@ const PEND=[
  ['sangre','Examen de sangre','Glicemia en ayunas, HbA1c y perfil lipídico'],
  ['corte','Corte y barba pareja','Lados bajos, rizos arriba; afeitado o barba corta pareja'],
  ['kit','Kit de cara','Limpiador suave, hidratante y protector FPS 50']];
-const SHOP=[
- ['Base de la semana'],
- ['huevos','Huevos','1 cartón de 30',5.2,6],
- ['harina','Harina de maíz','1 kg',0.9,1.1],
- ['caraotas','Caraotas negras','1 kg',3.1,3.1],
- ['sardina','Sardinas en lata','3 latas',2.5,2.5],
- ['arroz','Arroz','1 kg',0.9,1],
- ['repollo','Repollo y zanahoria','1 de cada',0.7,0.7],
- ['tomate','Tomate, cebolla y ají','1 kg en total',3.6,3.6],
- ['cambur','Cambur o mandarina','7 unidades',1.6,1.6],
- ['mani','Maní tostado sin sal','200 g',1.5,2.3],
- ['condim','Limón, ajo, onoto, comino','lo que falte',1.2,1.2],
- ['Si alcanza'],
- ['pollo','Muslo de pollo','2 kg',9.3,9.3],
- ['atun','Atún en lata','2 latas',3.5,4.1],
- ['pasta','Pasta','500 g',0.8,0.8],
- ['zero','Refresco sin azúcar','1 botella 2 L',1.5,1.5],
- ['Una sola vez'],
- ['solar','Protector solar FPS 50','1 frasco',6.3,9.5],
- ['limp','Limpiador facial suave','1',3.2,5.6],
- ['hidr','Crema hidratante ligera','1',6.9,7.7]];
-const BASE=new Set(['huevos','harina','caraotas','sardina','arroz','repollo','tomate','cambur','mani','condim']);
-const ONCE=new Set(['solar','limp','hidr']);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -90,24 +67,77 @@ $('nota').addEventListener('input',e=>{const k=dayKey(sel),d=JSON.parse(JSON.str
 $('pend').addEventListener('change',e=>{S.cfg=Object.assign({},S.cfg,{p:Object.assign({},S.cfg.p,{[e.target.dataset.p]:e.target.checked}),u:Date.now()});save('config/main',S.cfg)});
 $('win').addEventListener('change',e=>{S.cfg=Object.assign({},S.cfg,{win:+e.target.value,u:Date.now()});save('config/main',S.cfg);renderDay();renderMeals();draw()});
 
+/* ---------- menú y compras: la lista sale del menú ----------
+   Precios reales: Rio Market (USD) y Mi Todo Hogar (Bs a 935,48), 06/12/2026.
+   g: gramos; und: unidades. pack = presentación que se compra; kg = precio por kg a granel (step = redondeo en g). */
+const FOODS={
+ pollo:{n:'Muslo de pollo',g:'p',u:'g',kg:4.66,step:100,st:'Rio Market · a granel'},
+ huevos:{n:'Huevos',g:'p',u:'und',pack:30,pl:'cartón de 30',pp:5.15,st:'Rio Market'},
+ atun:{n:'Atún en aceite',g:'p',u:'lata',pack:1,pl:'lata de 160 g',pp:1.75,st:'Rio Market · Tunnis'},
+ sardina:{n:'Sardinas en tomate',g:'p',u:'lata',pack:1,pl:'lata de 170 g',pp:0.84,st:'Rio Market · Doña Tita'},
+ caraotas:{n:'Caraotas negras',g:'c',u:'g',pack:1000,pl:'1 kg',pp:3.08,st:'Rio Market · Vicone'},
+ harina:{n:'Harina de maíz',g:'c',u:'g',pack:1000,pl:'1 kg',pp:0.89,st:'Rio Market · Ideal'},
+ arroz:{n:'Arroz',g:'c',u:'g',pack:1000,pl:'1 kg',pp:0.85,st:'Mi Todo Hogar · Doña Alicia'},
+ pasta:{n:'Pasta',g:'c',u:'g',pack:1000,pl:'1 kg',pp:1.55,st:'Mi Todo Hogar · Mary'},
+ cambur:{n:'Cambur',g:'v',u:'g',kg:1.59,step:100,st:'Rio Market · a granel'},
+ repollo:{n:'Repollo',g:'v',u:'g',kg:0.86,step:100,st:'Rio Market · 1 repollo pequeño'},
+ zanahoria:{n:'Zanahoria',g:'v',u:'g',kg:2.59,step:50,st:'Rio Market · a granel'},
+ tomate:{n:'Tomate',g:'v',u:'g',kg:4.78,step:50,st:'Rio Market · perita'},
+ cebolla:{n:'Cebolla',g:'v',u:'g',kg:2.79,step:50,st:'Rio Market · a granel'},
+ aji:{n:'Ají dulce',g:'v',u:'g',kg:1.69,step:50,st:'Rio Market · a granel'},
+ limon:{n:'Limón',g:'v',u:'g',kg:2.74,step:50,st:'Rio Market · a granel'},
+ mani:{n:'Maní sin sal',g:'v',u:'g',pack:200,pl:'200 g',pp:2.30,st:'Rio Market'},
+ ajo:{n:'Ajo',g:'s',u:'g',kg:11.56,step:50,st:'Rio Market · 1 cabeza grande'},
+ onoto:{n:'Onoto molido',g:'s',u:'g',pack:25,pl:'sobre de 25 g',pp:0.79,st:'Mi Todo Hogar · Nella'},
+ comino:{n:'Comino molido',g:'s',u:'g',kg:16.7,step:10,st:'Rio Market · a granel'},
+ solar:{n:'Protector solar facial FPS 50',g:'o',u:'und',pack:1,pl:'50 g',pp:6.29,st:'Mi Todo Hogar · Dernier'},
+ limp:{n:'Limpiador facial suave',g:'o',u:'und',pack:1,pl:'barra 90 g',pp:3.15,st:'Rio Market · Zoah'},
+ hidr:{n:'Crema hidratante facial',g:'o',u:'und',pack:1,pl:'120 g',pp:7.70,st:'Mi Todo Hogar · Dernier'}};
+const GROUPS=[['p','Proteína'],['c','Granos y harinas'],['v','Frutas, verduras y maní'],['s','Condimentos'],['o','Una sola vez: cara']];
+const MEALS={
+ A:{n:'Arepas con perico',k:640,pr:26,ing:{harina:100,huevos:3,tomate:60,cebolla:40,aji:10},
+    how:'2 arepas medianas (100 g de harina) asadas en budare, no fritas. Perico: sofríe tomate, cebolla y ají con 1 cucharadita de aceite y revuelve los 3 huevos.'},
+ B:{n:'Arepas con sardinas guisadas',k:610,pr:33,ing:{harina:100,sardina:1,tomate:60,cebolla:40,aji:10},
+    how:'2 arepas asadas. Sofríe tomate, cebolla y ají, agrega la lata de sardinas escurrida y desmenúzala 3 minutos.'},
+ C:{n:'Arepas con caraotas y huevo',k:660,pr:29,ing:{harina:100,caraotas:70,huevos:1},
+    how:'2 arepas asadas, 1 taza de caraotas del lote y 1 huevo revuelto o sancochado.'},
+ M1:{n:'Cambur y maní',k:275,pr:8,ing:{cambur:170,mani:30},how:'1 cambur y un puñito de maní (30 g, unas 2 cucharadas).'},
+ M2:{n:'Cambur y 2 huevos sancochados',k:250,pr:13,ing:{cambur:170,huevos:2},how:'Sancocha los huevos la noche anterior y guárdalos en la nevera.'},
+ X:{n:'Arroz, caraotas, pollo y ensalada',k:850,pr:71,ing:{arroz:60,caraotas:70,pollo:500,repollo:120,zanahoria:50,limon:30,ajo:4,onoto:1.5,comino:1,cebolla:20},
+    how:'1 taza de arroz, 1 taza de caraotas y 2 muslos sin piel del lote. Ensalada de repollo y zanahoria rallados con limón y sal. Cuenta 500 g de muslo crudo con hueso por porción.'},
+ Y:{n:'Pasta con salsa de atún y ensalada',k:840,pr:66,ing:{pasta:100,atun:2,tomate:80,cebolla:40,ajo:3,repollo:120,zanahoria:50,limon:30},
+    how:'100 g de pasta seca. Salsa: tomate, cebolla y ajo sofritos con 2 latas de atún escurrido. Sin queso encima. La misma ensalada de repollo.'}};
+const WEEK=[['A','M2','X'],['B','M1','X'],['C','M1','Y'],['A','M1','X'],['B','M1','X'],['C','M1','Y'],['A','M1','X']]; // dom..sáb
+const WDL=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+function need(){const n={};for(const d of WEEK)for(const m of d)for(const[f,q]of Object.entries(MEALS[m].ing))n[f]=(n[f]||0)+q;for(const f of['solar','limp','hidr'])n[f]=1;return n}
+function buyOf(f,q){const F=FOODS[f];
+  if(F.kg){const g=Math.ceil(q/F.step)*F.step;return{txt:(g>=1000?(g/1000).toLocaleString('es-VE')+' kg':g+' g'),cost:g/1000*F.kg,eat:q/1000*F.kg}}
+  const n=Math.ceil(q/F.pack-1e-9);return{txt:n+' × '+F.pl,cost:n*F.pp,eat:q/F.pack*F.pp}}
+const qtxt=(f,q)=>{const u=FOODS[f].u;if(u==='g')return q>=1000?(Math.round(q/100)/10).toLocaleString('es-VE')+' kg':Math.round(q)+' g';return q+' '+(u==='lata'?(q===1?'lata':'latas'):'und');};
+let mday=null;
 function renderMeals(){
   const w=+S.cfg.win,t=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return (H>12?H-12:H)+':'+String(M).padStart(2,'0')+(H>=12?' pm':' am')};
-  const M=[
-   [w+.5,'Comida 1','2 arepas asadas (no fritas) con perico de 3 huevos, tomate y cebolla.','≈ 600 kcal · 30 g proteína'],
-   [w+4,'Merienda','1 cambur o 2 mandarinas y un puñito de maní (30 g).','≈ 275 kcal · 8 g proteína'],
-   [w+7.5,'Comida 2, cierra la ventana','1 taza de arroz o pasta, 1 taza de caraotas, 2 muslos sin piel o 1 lata de sardinas, ensalada de repollo y zanahoria con limón.','≈ 750 a 950 kcal · 45 a 70 g proteína']];
-  $('meals').innerHTML=M.map(m=>`<div class="meal"><time>${t(m[0])}</time><div><b>${m[1]}</b><p>${m[2]}</p><div class="k">${m[3]}</div></div></div>`).join('');
+  if(mday===null)mday=parse(dayKey(sel)).getDay();
+  $('mdays').innerHTML=WDL.map((d,i)=>`<button type="button" class="chip${i===mday?' on':''}" data-md="${i}">${d.slice(0,3)}</button>`).join('');
+  const day=WEEK[mday],at=[w+.5,w+4,w+7.5],lab=['Comida 1','Merienda','Comida 2, cierra la ventana'];
+  let k=0,p=0;
+  $('meals').innerHTML=day.map((id,i)=>{const m=MEALS[id];k+=m.k;p+=m.pr;
+    return `<div class="meal"><time>${t(at[i])}</time><div><b>${lab[i]}: ${m.n}</b><p>${m.how}</p><div class="k">≈ ${m.k} kcal · ${m.pr} g proteína</div></div></div>`}).join('');
+  $('mtot').textContent=WDL[mday]+': ≈ '+k.toLocaleString('es-VE')+' kcal y '+p+' g de proteína.';
+  $('week').innerHTML=WEEK.map((d,i)=>`<tr${i===mday?' class="sel"':''}><td>${WDL[i]}</td><td>${MEALS[d[0]].n}</td><td>${MEALS[d[1]].n}</td><td>${MEALS[d[2]].n}</td></tr>`).join('');
 }
-
+$('mdays').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;mday=+b.dataset.md;renderMeals()});
 function renderShop(){
-  let bl=0,bh=0,al=0,ah=0,real=0,ol=0,oh=0;
-  $('tbl').tBodies[0].innerHTML=SHOP.map(r=>{
-    if(r.length===1)return `<tr class="grp"><td colspan="5">${r[0]}</td></tr>`;
-    const[id,n,qt,lo,hi]=r,p=S.shop.p[id],got=!!S.shop.d[id];
-    if(BASE.has(id)){bl+=lo;bh+=hi}else if(ONCE.has(id)){ol+=lo;oh+=hi}else{al+=lo;ah+=hi}
-    if(p>0)real+=p;
-    return `<tr class="${got?'got':''}"><td class="r"><input type="checkbox" data-g="${id}" aria-label="Comprado: ${esc(n)}"${got?' checked':''}></td><td><b>${esc(n)}</b></td><td class="q">${esc(qt)}</td><td class="n e">${money(lo)}–${money(hi)}</td><td class="n pi"><input type="number" step="0.1" min="0" inputmode="decimal" data-pr="${id}" aria-label="Precio real de ${esc(n)}" value="${p>0?p:''}"></td></tr>`}).join('');
-  $('tot').innerHTML=`<div>Base de la semana<b>${money(bl)}–${money(bh)}</b></div><div>Con lo de “si alcanza”<b>${money(bl+al)}–${money(bh+ah)}</b></div><div>Una sola vez (cara)<b>${money(ol)}–${money(oh)}</b></div><div>Real anotado<b>${money(real)}</b></div>`;
+  const N=need();let caja=0,falta=0,come=0,real=0;
+  $('tbl').tBodies[0].innerHTML=GROUPS.map(([g,gl])=>{
+    const rows=Object.keys(FOODS).filter(f=>FOODS[f].g===g&&N[f]);
+    return `<tr class="grp"><td colspan="5">${gl}</td></tr>`+rows.map(f=>{
+      const F=FOODS[f],b=buyOf(f,N[f]),pr=S.shop.p[f],got=!!S.shop.d[f];
+      if(g!=='o'){caja+=b.cost;come+=b.eat;if(!got)falta+=b.cost}
+      if(pr>0)real+=pr;
+      const para=g==='o'?'':`<span class="mut">menú: ${qtxt(f,N[f])} · </span>`;
+      return `<tr class="${got?'got':''}"><td class="r"><input type="checkbox" data-g="${f}" aria-label="Comprado: ${esc(F.n)}"${got?' checked':''}></td><td><b>${esc(F.n)}</b><div class="k">${esc(F.st)}</div></td><td class="q">${para}comprar ${esc(b.txt)}</td><td class="n e">${money(b.cost)}</td><td class="n pi"><input type="number" step="0.1" min="0" inputmode="decimal" data-pr="${f}" aria-label="Precio real de ${esc(F.n)}" value="${pr>0?pr:''}"></td></tr>`}).join('')}).join('');
+  $('tot').innerHTML=`<div>Pagas en caja<b>${money(caja)}</b></div><div>Falta por comprar<b>${money(falta)}</b></div><div>Lo que comes en la semana<b>${money(come)}</b></div><div>Real anotado<b>${money(real)}</b></div>`;
 }
 $('tbl').addEventListener('change',e=>{
   const g=e.target.dataset.g,pr=e.target.dataset.pr;

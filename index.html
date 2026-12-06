@@ -71,43 +71,56 @@
 <section id="v-comida" hidden>
   <div class="grid2">
     <div>
-      <h2>Un día de comida</h2>
-      <p class="mut">Cerca de 1.900 kcal y 100 g de proteína. Te deja en déficit sin pasar hambre.</p>
+      <h2>Menú de la semana</h2>
+      <p class="mut">Misma estructura que la guía de tu entrenador (proteína en cada comida, carbohidrato medido, vegetales), con comida barata de aquí. Unas 1.750 kcal y más de 100 g de proteína al día.</p>
+      <div class="chips" id="mdays" role="group" aria-label="Día del menú"></div>
       <div id="meals"></div>
-      <p class="note">Calorías aproximadas con tablas estándar. Si tienes hambre real, suma 2 huevos, no pan.</p>
+      <p class="note" id="mtot"></p>
+      <p class="note">Si tienes hambre de verdad o te sientes sin energía, suma una arepa o 2 huevos, no pan. Calorías aproximadas con tablas estándar.</p>
+      <h3>Toda la semana</h3>
+      <div class="scroll"><table class="stack wk"><thead><tr><th>Día</th><th>Comida 1</th><th>Merienda</th><th>Comida 2</th></tr></thead><tbody id="week"></tbody></table></div>
     </div>
     <div>
-      <div class="panel sand">
+      <h3 style="margin-top:0">Cocinar en lote</h3>
+      <ul class="if">
+        <li><b>Sábado en la noche.</b> Pon 500 g de caraotas en remojo y sancocha 2 huevos para la merienda del domingo.</li>
+        <li><b>Domingo, 90 minutos.</b> Caraotas (500 g secos, con cebolla, ajo y comino): guarda la mitad en la nevera y congela la otra mitad para el jueves. Arroz para domingo, lunes y miércoles (180 g crudo). Pollo para 3 días (1,5 kg de muslos): quítale la piel y cocínalo en sartén con ajo, onoto y comino.</li>
+        <li><b>Miércoles, 40 minutos.</b> Pollo para jueves y sábado (1 kg) y arroz para jueves y sábado (120 g crudo).</li>
+        <li><b>Martes y viernes.</b> La pasta se hace en el momento: 15 minutos.</li>
+        <li>Guarda por porción en tus envases. Abrir uno y calentarlo es más rápido que ir a la bodega.</li>
+      </ul>
+      <div class="panel sand" style="margin-top:18px">
+        <h3 style="margin-top:0">Cambios que valen</h3>
+        <ul class="if">
+          <li><b>Proteína:</b> 2 muslos = 2 latas de sardinas = 2 latas de atún = 5 huevos.</li>
+          <li><b>Carbohidrato:</b> 1 taza de arroz = 1 arepa mediana = 1 taza de pasta cocida = 1 papa mediana.</li>
+          <li>Cambia dentro de la misma fila, nunca sumes. Viene de las equivalencias de tu Excel.</li>
+        </ul>
+      </div>
+      <div class="panel" style="margin-top:14px">
         <h3 style="margin-top:0">Cuando comes lo que hacen en casa</h3>
         <ul class="if">
-          <li>Mitad del plato: ensalada o vegetales. Un cuarto: proteína. Un cuarto: arepa, arroz o pasta.</li>
-          <li>Una arepa, no dos. Si es frita, quítale la mitad o cámbiala por una asada.</li>
-          <li>El queso, una tajada fina. La pasta con queso es un plato de fiesta, no de martes.</li>
+          <li>Mitad del plato vegetales, un cuarto proteína, un cuarto arepa, arroz o pasta.</li>
+          <li>Si la arepa es frita, cómete una sola. El queso, una tajada fina.</li>
           <li>El pan de la noche se cambia por 2 huevos o atún.</li>
         </ul>
       </div>
-      <h3>Cocinar en lote: domingo y miércoles</h3>
-      <ul class="if">
-        <li><b>Domingo, 90 minutos.</b> Una olla de caraotas (remójalas desde el sábado), arroz para 3 días y los muslos de pollo sin piel en sartén con ajo, onoto y comino.</li>
-        <li><b>Miércoles, 40 minutos.</b> Arroz y pollo otra vez. Las caraotas aguantan la semana en la nevera.</li>
-        <li>Guarda por porción en los envases que ya tienes. Abrir uno y calentar es más rápido que ir a la bodega.</li>
-      </ul>
       <h3>Antes de abrir la ventana</h3>
-      <p>Agua, café negro o té sin azúcar. Nada más. El refresco sin azúcar no rompe el ayuno, pero mejor dentro de la ventana.</p>
+      <p>Agua, café negro o té sin azúcar. Nada más.</p>
     </div>
   </div>
 </section>
 
 <section id="v-compras" hidden>
   <h2>Compra de la semana</h2>
-  <p class="mut">Precios en dólares, aproximados. En tu primera visita anota el precio real: así la próxima lista sale exacta.</p>
+  <p class="mut">Sale del menú: lo que necesitas para los 7 días, en la presentación que venden. Marca lo que ya tienes o ya compraste. Aceite, sal y café salen de la casa.</p>
   <div class="tot" id="tot"></div>
   <div class="scroll"><table class="stack" id="tbl">
-    <thead><tr><th></th><th>Producto</th><th>Cantidad</th><th style="text-align:right">Estimado</th><th style="text-align:right">Real $</th></tr></thead>
+    <thead><tr><th></th><th>Producto</th><th>Para el menú</th><th style="text-align:right">Precio</th><th style="text-align:right">Real $</th></tr></thead>
     <tbody></tbody>
   </table></div>
   <div class="row" style="margin-top:14px"><button class="btn" id="clr" type="button">Nueva semana: desmarcar todo</button></div>
-  <p class="note src">Precios de <a href="https://www.riomarket.com/">Rio Market</a> y <a href="https://mitodohogar.com/">Mi Todo Hogar</a> del 06/12/2026 (tasa 935,4819 Bs/$). Los marcados con * son estimados sin precio en esas tiendas.</p>
+  <p class="note src">Precios de <a href="https://www.riomarket.com/">Rio Market</a> y <a href="https://mitodohogar.com/">Mi Todo Hogar</a> del 06/12/2026, el más barato de los dos (Mi Todo Hogar en Bs a 935,48 Bs/$). A granel se redondea hacia arriba. Huevos, harina, arroz, pasta y caraotas sobran para la semana siguiente.</p>
 </section>
 </main>
 

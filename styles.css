@@ -80,3 +80,9 @@ dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);co
 
 .dial{display:grid;justify-items:center;gap:8px}
 .clkt{text-align:center}.clkt b{display:block;font-family:Archivo,sans-serif;font-size:22px}.clkt span{color:#cfe6e3;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:600 15px Inter,sans-serif;cursor:pointer}
+.chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+td .k{color:var(--mut);font-size:13px}
+.wk tr.sel td{background:var(--sea2)}
+@media(max-width:600px){.stack.wk tr{display:block;padding:10px 8px;border-top:1px solid var(--line)}.stack.wk td{display:block;padding:1px 0;border:0}.stack.wk td:first-child{font-weight:600}.stack.wk td:not(:first-child)::before{color:var(--mut);font-size:13px}.stack.wk td:nth-child(2)::before{content:"Comida 1: "}.stack.wk td:nth-child(3)::before{content:"Merienda: "}.stack.wk td:nth-child(4)::before{content:"Comida 2: "}}
