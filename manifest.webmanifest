@@ -1,0 +1,17 @@
+{
+  "name": "Reinicio 14 días",
+  "short_name": "Reinicio",
+  "description": "Seis reglas al día, ventana 16:8 y la compra de la semana.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#00515c",
+  "theme_color": "#00515c",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

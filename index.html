@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reinicio 14 días</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00515c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reinicio">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="topin">
+  <div>
+    <h1>Reinicio 14 días</h1>
+    <p id="sub">Pocas reglas, todos los días. Marca cada noche antes de dormir.</p>
+    <div class="days" id="days" aria-label="Los 14 días"></div>
+  </div>
+  <div class="dial"><div class="fig" id="fig" role="img" aria-label="Reloj de 24 horas con la ventana de comida"><svg id="clk"></svg></div><div class="clkt"><b id="clk1"></b><span id="clk2"></span></div></div>
+</div></header>
+<div class="tabs"><nav>
+  <a href="#hoy" data-t="hoy">Hoy</a><a href="#comida" data-t="comida">Comida</a><a href="#compras" data-t="compras">Compras</a>
+</nav></div>
+<main>
+<section id="v-hoy">
+  <div class="grid2">
+    <div>
+      <h2 id="dtitle">Día</h2>
+      <div class="mut" id="ddate"></div>
+      <ul class="chk" id="chk"></ul>
+      <div class="row" style="margin-top:16px">
+        <label class="field">Peso en ayunas (kg)<input type="number" id="peso" step="0.1" min="40" max="250" inputmode="decimal"></label>
+        <div class="mut" id="pdelta" style="padding-bottom:10px"></div>
+      </div>
+      <label class="field" style="margin-top:12px">Qué pasó hoy (opcional)<textarea id="nota" placeholder="Ej.: compré un Dorito a las 4 pm, estaba estresado por el cobro"></textarea></label>
+      <div class="st" id="st"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <div class="score" id="score">0 de 6</div>
+        <div class="mut" id="scoret">Meta: 5 de 6 cada día</div>
+      </div>
+      <h3>Si pasa esto, hago esto</h3>
+      <ul class="if">
+        <li><b>En la bodega me provoca algo.</b> Compro agua o un cambur. Mi gusto es el sábado, uno solo.</li>
+        <li><b>Hambre fuera de la ventana.</b> Agua, café negro o té, y me lavo los dientes. Si es hambre de verdad: 2 huevos sancochados y sigo.</li>
+        <li><b>Fallé un día.</b> No lo compenso con un ayuno largo ni me castigo. La próxima comida es la del plan.</li>
+        <li><b>Mareo o me siento mal en ayuno.</b> Agua con una pizca de sal. Si sigue, abro la ventana antes. No pasa nada.</li>
+      </ul>
+      <h3>Pendientes de una sola vez</h3>
+      <ul class="chk" id="pend"></ul>
+      <h3>Guardado</h3>
+      <div class="sync"><span id="syncnote" class="mut"></span><button class="btn" id="conn" type="button">Conectar</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn" id="bk" type="button">Descargar respaldo</button><label class="btn" for="rs">Cargar respaldo<input type="file" id="rs" accept=".json,application/json" hidden></label></div>
+      <label class="field" style="margin-top:16px">Ventana de comida
+        <select id="win"><option value="11">11:00 a 19:00</option><option value="12">12:00 a 20:00</option><option value="13">13:00 a 21:00</option></select>
+      </label>
+    </div>
+  </div>
+</section>
+
+<section id="v-comida" hidden>
+  <div class="grid2">
+    <div>
+      <h2>Un día de comida</h2>
+      <p class="mut">Cerca de 1.900 kcal y 100 g de proteína. Te deja en déficit sin pasar hambre.</p>
+      <div id="meals"></div>
+      <p class="note">Calorías aproximadas con tablas estándar. Si tienes hambre real, suma 2 huevos, no pan.</p>
+    </div>
+    <div>
+      <div class="panel sand">
+        <h3 style="margin-top:0">Cuando comes lo que hacen en casa</h3>
+        <ul class="if">
+          <li>Mitad del plato: ensalada o vegetales. Un cuarto: proteína. Un cuarto: arepa, arroz o pasta.</li>
+          <li>Una arepa, no dos. Si es frita, quítale la mitad o cámbiala por una asada.</li>
+          <li>El queso, una tajada fina. La pasta con queso es un plato de fiesta, no de martes.</li>
+          <li>El pan de la noche se cambia por 2 huevos o atún.</li>
+        </ul>
+      </div>
+      <h3>Cocinar en lote: domingo y miércoles</h3>
+      <ul class="if">
+        <li><b>Domingo, 90 minutos.</b> Una olla de caraotas (remójalas desde el sábado), arroz para 3 días y los muslos de pollo sin piel en sartén con ajo, onoto y comino.</li>
+        <li><b>Miércoles, 40 minutos.</b> Arroz y pollo otra vez. Las caraotas aguantan la semana en la nevera.</li>
+        <li>Guarda por porción en los envases que ya tienes. Abrir uno y calentar es más rápido que ir a la bodega.</li>
+      </ul>
+      <h3>Antes de abrir la ventana</h3>
+      <p>Agua, café negro o té sin azúcar. Nada más. El refresco sin azúcar no rompe el ayuno, pero mejor dentro de la ventana.</p>
+    </div>
+  </div>
+</section>
+
+<section id="v-compras" hidden>
+  <h2>Compra de la semana</h2>
+  <p class="mut">Precios en dólares, aproximados. En tu primera visita anota el precio real: así la próxima lista sale exacta.</p>
+  <div class="tot" id="tot"></div>
+  <div class="scroll"><table class="stack" id="tbl">
+    <thead><tr><th></th><th>Producto</th><th>Cantidad</th><th style="text-align:right">Estimado</th><th style="text-align:right">Real $</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="clr" type="button">Nueva semana: desmarcar todo</button></div>
+  <p class="note src">Pollo, huevos y arroz: promedios nacionales de noviembre de 2026 de <a href="https://preciosmundi.com/venezuela">Preciosmundi</a>. Harina de maíz: <a href="https://comunicacioncontinua.com/precios-de-nueve-alimentos-basicos-aumentaron-20-en-primer-trimestre-de-2026/">Comunicación Continua</a>. Los marcados con * son estimados míos, sin fuente para Anzoátegui: verifícalos.</p>
+</section>
+</main>
+
+
+<dialog id="tok">
+  <form method="dialog" id="tok-form">
+    <h3 style="margin-top:0">Conecta este dispositivo</h3>
+    <p id="t-msg" class="mut"></p>
+    <p>Pega tu token de GitHub (el mismo de Gastos). Se guarda solo en este navegador.</p>
+    <input id="t-input" aria-label="Token de GitHub" type="password" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="t-cancel" class="btn">Cancelar</button><button type="submit" class="btn">Guardar</button></div>
+  </form>
+</dialog>
+<script src="merge.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

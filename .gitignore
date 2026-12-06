@@ -1,0 +1,9 @@
+
+# kit-proyectos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+privado/
